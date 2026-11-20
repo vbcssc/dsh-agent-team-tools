@@ -1,0 +1,30 @@
+# The Agent Team runtime and its roster panel, for the whole profile — and nothing
+# that puts Team tools in a mode that did not ask for them.
+#
+# Two scopes, two owners. This bundle's only job is the process-level half:
+# `agent-team` is a service every Agent scope inherits, and `ui-agent-team` is the
+# official roster panel. The tool row is NOT mounted here — each Team preset mounts
+# `dsh-agent-team-tools` from its own child list, so the nine tools exist exactly
+# where the preset asked for them and nowhere else.
+#
+# That split is why the official @deepseek-ai/dsh-experimental-agent-team-profile
+# bundle is not enabled: it mounts `tool-agent-team` profile-wide (which would then
+# need the delegation rows disabled everywhere) instead of letting each preset own
+# its tools. Here nothing is disabled and nothing is replaced.
+#
+# ORDERING: any position works, since no patch here targets a row another bundle
+# inserts. The package still has to be resolvable from the profile.
+#
+# Verify with the scratch-profile recipe in INSTALL.md.
+
+- insert:
+    - id: agent-team
+      name: '@deepseek-ai/dsh-experimental-agent-team'
+      config:
+        maxMembers: 8
+        maxTasks: 256
+        maxMessageBytes: 65536
+        disposalTimeoutMs: 5000
+
+    - id: ui-agent-team
+      name: '@deepseek-ai/dsh-experimental-client-ui-agent-team'

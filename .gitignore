@@ -1,0 +1,5 @@
+node_modules/
+
+# 试验/改动前留的本地备份，不是源码（与 dsh-zcode 的 *.bak-* 约定一致）
+*.bak-*
+*.bak3-*
