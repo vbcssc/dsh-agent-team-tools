@@ -68,11 +68,11 @@ export function identityText(role, name) {
     return `You are teammate "${name}".
 Your Team Lead is named "lead".
 To message your Team Lead, use send_message({ target: "lead", message: "..." }).
-To message another teammate, use send_message({ target: "<teammate name>", message: "..." }).`
+To message another teammate — not only your Lead — use send_message({ target: "<teammate name>", message: "..." }); list_agents({}) gives their names.`
   }
   return `You are the Team Lead named "lead".
 \`list_agents({})\` reports the roster. It starts with you alone, and one row is the normal starting state rather than a limit. Teammates exist only after you create them with \`spawn_teammate({ name, description, prompt, context })\`.
-To message another teammate, use send_message({ target: "<teammate name>", message: "..." }).`
+To message another teammate, use send_message({ target: "<teammate name>", message: "..." }). A message between two members directly is cheaper than routing it through you.`
 }
 
 /** When and how a Lead creates a member. */
@@ -90,4 +90,10 @@ Add its write scope. The team shares one working directory and one filesystem, s
 
 Reporting as it goes is what the channel is for, in both directions. A member that hits a stale path, an assumption in its brief that does not hold, or a constraint nobody mentioned can only change the other side's plan while that side still has work left to change; saved for the end, the same fact arrives after it has been built on, and after every remaining file has repeated the same mistake. So report early yourself and ask for the same: what was found, how it changes the plan, what happens next. This holds in both directions — the Lead steers a teammate the moment a premise moves, and a teammate tells the Lead the moment it learns something that makes the remaining work different, rather than waiting for its result to be finished. A mid-task message is not a result and does not end the sender's turn, so neither direction costs a run. What it must not be is a progress report: a message that says work is continuing, without saying what was found or what changes, spends a step boundary to say nothing.
 
-Route by what a teammate already knows, not by task label. A teammate keeps its whole session, and \`send_message\` resumes that session after it goes idle, so a follow-up to the one that already read the code beats a fresh member that has to read it again.`
+Route by what a teammate already knows, not by task label. A teammate keeps its whole session, and \`send_message\` resumes that session after it goes idle, so a follow-up to the one that already read the code beats a fresh member that has to read it again.
+
+A teammate may also go sideways. Two members whose pieces meet settle the shared decision
+between them directly with \`send_message\`, and each states the outcome to the Lead —
+rather than asking the Lead to relay it, which spends steps to move one fact the two of them
+already know. Say so in the brief: a teammate that reads "report to your Lead" as "report only
+to your Lead" stops at the boundary and the coupling goes unresolved.`

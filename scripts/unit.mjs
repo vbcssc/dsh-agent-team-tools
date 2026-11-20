@@ -245,6 +245,18 @@ await test('the identity context cannot be suppressed away', async () => {
   )
 })
 
+await test('both identities say a member can message a lateral peer', async () => {
+  // The failure this guards: the identity text named only the Lead as a destination, so a
+  // teammate read "report to your Lead" as "report only to your Lead" and two members
+  // working coupled pieces relayed every fact through the Lead instead of settling it.
+  const lead = context((await harness()).assembly, IDENTITY_CONTEXT)
+  assert.match(lead.text, /To message another teammate/, 'the Lead branch must name the lateral channel')
+  const peer = context((await harness({ role: 'teammate', name: 'worker-a' })).assembly, IDENTITY_CONTEXT)
+  assert.match(peer.text, /To message another teammate/, 'the teammate branch must name the lateral channel')
+  assert.match(peer.text, /not only your Lead/, 'and must not read as Lead-only')
+  assert.match(peer.text, /list_agents/, 'a teammate needs the operation that supplies the names')
+})
+
 await test('the teammate identity points at the Lead', async () => {
   const { assembly } = await harness({ role: 'teammate', name: 'worker-a' })
   const identity = context(assembly, IDENTITY_CONTEXT)
